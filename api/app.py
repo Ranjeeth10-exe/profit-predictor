@@ -3,7 +3,8 @@ import numpy as np
 import joblib
 import os
 
-app = Flask(__name__)
+public_dir = os.path.join(os.path.dirname(__file__), '..', 'public')
+app = Flask(__name__, static_folder=public_dir, static_url_path='')
 
 model_path = os.path.join(
     os.path.dirname(__file__),
@@ -13,6 +14,10 @@ model_path = os.path.join(
 )
 
 model = joblib.load(model_path)
+
+@app.route('/')
+def home():
+    return app.send_static_file('index.html')
 
 @app.route('/api/predict', methods=['POST'])
 def predict():
@@ -35,9 +40,10 @@ def predict():
     ]])
 
     prediction = model.predict(features)
+    predicted_profit = float(np.ravel(prediction)[0])
 
     return jsonify({
-        "predicted_profit": round(prediction[0], 2)
+        "predicted_profit": round(predicted_profit, 2)
     })
 
 if __name__ == "__main__":
