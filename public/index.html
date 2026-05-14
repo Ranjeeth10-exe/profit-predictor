@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Predictor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Profit Predictor</h1>
+
+        <input type="number" id="rd" placeholder="R&D Spend">
+
+        <input type="number" id="admin" placeholder="Administration">
+
+        <input type="number" id="marketing" placeholder="Marketing Spend">
+
+        <select id="state">
+            <option value="California">California</option>
+            <option value="Florida">Florida</option>
+            <option value="New York">New York</option>
+        </select>
+
+        <button onclick="predictProfit()">
+            Predict Profit
+        </button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
